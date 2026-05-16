@@ -1,8 +1,8 @@
-import './App.css'
+import './styles/App.css'
 import React, { useState } from "react";
-import { Header } from './Header.jsx';
-import { Educational } from './Educational.jsx';
-import { Experience } from './Experience.jsx';
+import { Header } from './components/Header.jsx';
+import { Educational } from './components/Educational.jsx';
+import { Experience } from './components/Experience.jsx';
 
 export const App = () => {
   const [user, setUser] = useState({
