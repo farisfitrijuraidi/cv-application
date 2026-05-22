@@ -1,3 +1,61 @@
-export const Educational = () => {
-    
+import React, { useState } from "react";
+import { EducationItem } from './EducationItem.jsx';
+
+export const Educational = ({onSubmit}) => {
+    const [isSubmit, setIsSubmit] = useState(false);
+    const [data, setData] = useState({
+        id: crypto.randomUUID(),
+        schoolName: '',
+        titleOfStudy: '',
+        dateofStudy: ''
+    });
+    const [educationList, setEducationList] = useState([]);
+
+    const handleSubmit = (e) => {
+        const hasOne = educationList.some(obj => obj.id === data.id);
+       
+        if (!hasOne) {
+            onSubmit(e);
+            setEducationList([
+                ...educationList,
+                data
+            ])
+            setData({
+                id: crypto.randomUUID(),
+                schoolName: '',
+                titleOfStudy: '',
+                dateofStudy: ''
+            })
+            setIsSubmit(true);
+        }
+    } 
+        
+    const updateEducation = (obj) => {
+        setEducationList(prevList =>
+            prevList.map(item => item.id === obj.id ? obj : item)
+        )   
+    }
+            
+    const handleChange = (e) => {
+        setData({
+            ...data,
+            [e.target.name] : e.target.value
+        })
+    }
+
+    return (
+        <>
+            {!isSubmit ? (
+                <form onSubmit={handleSubmit}>
+                    <input name="schoolName" type="text" placeholder="School Name" value={data.schoolName} onChange={handleChange}/>
+                    <input name="titleOfStudy" type="text" placeholder="Title of Study" value={data.titleOfStudy} onChange={handleChange}/>
+                    <input name="dateofStudy" type="date" value={data.dateofStudy} onChange={handleChange}/>
+                    <button>Submit</button>
+                </form>) : (educationList.map((item, index) => (
+                    <EducationItem key={index} item={item} onSubmit={updateEducation} />
+                    ))
+                )
+            }
+        </>
+    )
 }

@@ -9,9 +9,18 @@ export const App = () => {
     firstName: '',
     lastName: '',
     email: '',
-    phoneNumber: ''
+    phoneNumber: '',
   })
  
+  // const [educationList, setEducationList] = useState([]);
+
+  // const addEducation = () => {
+  //   setEducationList([
+  //     ...educationList,
+
+  //   ])
+  // }
+
   const handleChange = (e) => {
     setUser({
       ...user,
@@ -26,7 +35,7 @@ export const App = () => {
   return (
     <>
       <Header user={user} onChange={handleChange} onSubmit={handleSubmit}/>
-      <Educational />
+      <Educational onSubmit={handleSubmit}/>
       <Experience />
     </>
   )
