@@ -24,10 +24,10 @@ export const App = () => {
   }
 
   return (
-    <>
+    <div className='cv-container'>
       <Header user={user} onChange={handleChange} onSubmit={handleSubmit}/>
       <Educational onSubmit={handleSubmit}/>
       <Experience onSubmit={handleSubmit}/>
-    </>
+    </div>
   )
 }

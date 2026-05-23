@@ -1,5 +1,47 @@
+:root {
+    --button-active: #e7e7e7;
+    --button-inactive: rgb(241, 241, 241);
+    --button-background: #ebecee;
+    --button-border: #cbcacf;
+    
+    --bg-main: #f8f8fa;
+    
+    --border-light-grey: #E5E7EB;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+
+    --font-ui: 'Inter', sans-serif;
+    --font-size-standard: 1rem;
+    --font-size-smaller: 0.75rem;
+
+    --box-shadow-focus: 0 0 0 3px rgba(0, 0, 255, 0.2);
+    --standard-box-padding: 8px 1rem;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../assets/fonts/Inter-Regular.woff2') format('woff2'),
+        url('../assets/fonts/Inter-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+.cv-container {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  justify-content: center;
+  padding: var(--standard-box-padding);
 }

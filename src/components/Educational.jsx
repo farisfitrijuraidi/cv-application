@@ -44,7 +44,8 @@ export const Educational = ({onSubmit}) => {
     }
 
     return (
-        <>  
+        <div className="education-container">  
+            <h2>Education</h2>
             {educationList.map((item, index) => (
                 <EducationItem key={index} item={item} onSubmit={updateEducation} />
             ))}
@@ -56,6 +57,6 @@ export const Educational = ({onSubmit}) => {
                     <button>Submit</button>
                 </form>) : (<button onClick={() => setIsSubmit(false)}>Add More Education</button>)
             }
-        </>
+        </div>
     )
 }

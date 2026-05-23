@@ -44,7 +44,8 @@ export const Experience = ({onSubmit}) => {
     }
 
     return (
-        <>
+        <div className="experience-container">
+            <h2>Work Experience</h2>
             {experienceList.map((item, index) => 
                 <ExperienceItem key={index} item={item} onSubmit={updateExperience}/>    
             )}
@@ -59,6 +60,6 @@ export const Experience = ({onSubmit}) => {
                 </form>
                 ) : (<button onClick={() => setIsSubmit(false)}>Add New Experience</button>)
             }
-        </>
+        </div>
     )
 }

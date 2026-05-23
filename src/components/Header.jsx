@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import '../styles/Header.css'
 
 export const Header = ({user, onChange, onSubmit}) => {
     const [isSubmit, setIsSubmit] = useState(true);
@@ -8,13 +9,26 @@ export const Header = ({user, onChange, onSubmit}) => {
     }
 
     return (
-        <>
+        <div className="header-container">
+            <h2>Personal Information</h2>
             {isSubmit ? (
                 <form onSubmit={handleSubmit}>
-                    <input placeholder="First Name" type="text" name="firstName" value={user.firstName} onChange={onChange}/>
-                    <input placeholder="Last Name" type="text" name="lastName" value={user.lastName} onChange={onChange}/>
-                    <input placeholder="Email" type="email" name="email" value={user.email} onChange={onChange}/>
-                    <input placeholder="Phone Number" type="tel" name="phoneNumber" value={user.phoneNumber} onChange={onChange}/>
+                    <label>
+                        First Name
+                        <input type="text" name="firstName" value={user.firstName} onChange={onChange}/>
+                    </label>
+                    <label>
+                        Last Name
+                        <input type="text" name="lastName" value={user.lastName} onChange={onChange}/>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" value={user.email} onChange={onChange}/>
+                    </label>
+                    <label>
+                        Phone Number
+                        <input type="tel" name="phoneNumber" value={user.phoneNumber} onChange={onChange}/>
+                    </label>
                     <button>Submit</button>
                 </form>) : (
                 <div>
@@ -26,7 +40,7 @@ export const Header = ({user, onChange, onSubmit}) => {
                 </div>
                 )
             }
-        </>
+        </div>
         
     )
 }
