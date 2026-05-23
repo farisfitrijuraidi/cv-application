@@ -12,15 +12,6 @@ export const App = () => {
     phoneNumber: '',
   })
  
-  // const [educationList, setEducationList] = useState([]);
-
-  // const addEducation = () => {
-  //   setEducationList([
-  //     ...educationList,
-
-  //   ])
-  // }
-
   const handleChange = (e) => {
     setUser({
       ...user,

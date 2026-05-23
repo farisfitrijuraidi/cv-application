@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 export const Header = ({user, onChange, onSubmit}) => {
     const [isSubmit, setIsSubmit] = useState(true);
-    const testFunc = (e) => {
+    const handleSubmit = (e) => {
         onSubmit(e);
         setIsSubmit(false)
     }
@@ -10,7 +10,7 @@ export const Header = ({user, onChange, onSubmit}) => {
     return (
         <>
             {isSubmit ? (
-                <form onSubmit={testFunc}>
+                <form onSubmit={handleSubmit}>
                     <input placeholder="First Name" type="text" name="firstName" value={user.firstName} onChange={onChange}/>
                     <input placeholder="Last Name" type="text" name="lastName" value={user.lastName} onChange={onChange}/>
                     <input placeholder="Email" type="email" name="email" value={user.email} onChange={onChange}/>
