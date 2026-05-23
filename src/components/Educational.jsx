@@ -44,17 +44,17 @@ export const Educational = ({onSubmit}) => {
     }
 
     return (
-        <>
+        <>  
+            {educationList.map((item, index) => (
+                <EducationItem key={index} item={item} onSubmit={updateEducation} />
+            ))}
             {!isSubmit ? (
                 <form onSubmit={handleSubmit}>
                     <input name="schoolName" type="text" placeholder="School Name" value={data.schoolName} onChange={handleChange}/>
                     <input name="titleOfStudy" type="text" placeholder="Title of Study" value={data.titleOfStudy} onChange={handleChange}/>
                     <input name="dateofStudy" type="date" value={data.dateofStudy} onChange={handleChange}/>
                     <button>Submit</button>
-                </form>) : (educationList.map((item, index) => (
-                    <EducationItem key={index} item={item} onSubmit={updateEducation} />
-                    ))
-                )
+                </form>) : (<button onClick={() => setIsSubmit(false)}>Add More Education</button> )
             }
         </>
     )
