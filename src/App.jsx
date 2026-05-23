@@ -36,7 +36,7 @@ export const App = () => {
     <>
       <Header user={user} onChange={handleChange} onSubmit={handleSubmit}/>
       <Educational onSubmit={handleSubmit}/>
-      <Experience />
+      <Experience onSubmit={handleSubmit}/>
     </>
   )
 }

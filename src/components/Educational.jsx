@@ -54,7 +54,7 @@ export const Educational = ({onSubmit}) => {
                     <input name="titleOfStudy" type="text" placeholder="Title of Study" value={data.titleOfStudy} onChange={handleChange}/>
                     <input name="dateofStudy" type="date" value={data.dateofStudy} onChange={handleChange}/>
                     <button>Submit</button>
-                </form>) : (<button onClick={() => setIsSubmit(false)}>Add More Education</button> )
+                </form>) : (<button onClick={() => setIsSubmit(false)}>Add More Education</button>)
             }
         </>
     )

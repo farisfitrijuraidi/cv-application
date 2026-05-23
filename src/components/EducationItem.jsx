@@ -3,7 +3,7 @@ import React, { useState } from "react";
 export const EducationItem = ({item, onSubmit}) => {
     const [isEditing, setIsEditing] = useState(false);
     const [data, setData] = useState({
-        id: crypto.randomUUID(),
+        id: item.id,
         schoolName: item.schoolName,
         titleOfStudy: item.titleOfStudy,
         dateofStudy: item.dateofStudy
@@ -30,7 +30,6 @@ export const EducationItem = ({item, onSubmit}) => {
                 <p>{data.titleOfStudy}</p>
                 <p>{data.dateofStudy}</p>
                 <button onClick={() => setIsEditing(true)}>Edit</button>
-                
             </div>
         ) : (
             <form onSubmit={handleSubmit}>
