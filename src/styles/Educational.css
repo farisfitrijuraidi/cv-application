@@ -1,0 +1,47 @@
+:root {
+    --body-main: rgb(241, 241, 241);
+    --bg-main: #f8f8fa;
+    
+    --border-light-grey: #E5E7EB;
+    --standard-black-border: thin solid black;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 32px;
+    --space-xlg: 64px;
+
+    --font-size-standard: 1rem;
+    --font-size-smaller: 0.75rem;
+
+    --box-shadow-focus: 0 0 0 3px rgba(0, 0, 255, 0.2);
+    --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --standard-box-padding: 8px 1rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.education-container {
+    margin: 0 auto;
+    padding: var(--space-md);
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+}
+
+.education-container form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: min-content min-content;
+    row-gap: var(--space-xs);
+    column-gap: var(--space-sm);
+}
+
+.education-button {
+    grid-column: 2;
+    grid-row: 2;
+}

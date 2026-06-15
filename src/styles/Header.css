@@ -1,6 +1,7 @@
 :root {
     --body-main: rgb(241, 241, 241);
-    --bg-main: #f8f8fa;
+    --bg-main: #7E6B8F;
+
     
     --border-light-grey: #E5E7EB;
     --standard-black-border: thin solid black;
@@ -28,22 +29,29 @@
 .header-container {
     margin: 0 auto;
     padding: var(--space-md);
-    background-color: var(--bg-main);
+    background-color: #ffffff;
     border-radius: 8px;
     box-shadow: var(--box-shadow);
+    min-width: 100%;
 }
 
 .header-container form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: 1fr 1fr min-content;
     gap: var(--space-sm);
 }
 
-h2 {
-    padding: 0 var(--space-sm) var(--space-sm) 0;
+.header-personal {
     display: flex;
-    justify-content: center;
+    min-height: 42px;
+}
+
+h2 {
+    padding-right: var(--space-sm);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 input, textarea, button {
@@ -76,12 +84,27 @@ button {
     line-height: 1.5;
     border-radius: var(--space-sm);
     border: 1px solid var(--border-light-grey);
+}
+
+.header-button {
     grid-column: 2;
     grid-row: 3;
+    height: 44px;
+    display: flex;
+    align-self: flex-end;
+    justify-content: center;
+
 }
 
 button:hover {
     background-color: rgb(51, 49, 49);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-color: #e0e0e0;
+    color: #999999;
 }
 
 label {
@@ -89,3 +112,4 @@ label {
     flex-direction: column;
     gap: var(--space-xs);
 }
+

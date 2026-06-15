@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { EducationItem } from './EducationItem.jsx';
+import '../styles/Educational.css';
 
 export const Educational = ({onSubmit}) => {
     const [isSubmit, setIsSubmit] = useState(false);
@@ -51,10 +52,10 @@ export const Educational = ({onSubmit}) => {
             ))}
             {!isSubmit ? (
                 <form onSubmit={handleSubmit}>
-                    <input name="schoolName" type="text" placeholder="School Name" value={data.schoolName} onChange={handleChange}/>
-                    <input name="titleOfStudy" type="text" placeholder="Title of Study" value={data.titleOfStudy} onChange={handleChange}/>
-                    <input name="dateofStudy" type="date" value={data.dateofStudy} onChange={handleChange}/>
-                    <button>Submit</button>
+                    <label>School Name<input name="schoolName" type="text" value={data.schoolName} onChange={handleChange}/></label>
+                    <label>Title of Study<input name="titleOfStudy" type="text" value={data.titleOfStudy} onChange={handleChange}/></label>
+                    <label>Date<input name="dateofStudy" type="date" value={data.dateofStudy} onChange={handleChange}/></label>
+                    <button className="education-button">Save Education</button>
                 </form>) : (<button onClick={() => setIsSubmit(false)}>Add More Education</button>)
             }
         </div>

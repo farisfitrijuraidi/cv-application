@@ -1,0 +1,43 @@
+:root {
+    --body-main: rgb(241, 241, 241);
+    --bg-main: #7E6B8F;
+    --horizontal-line: #DC143C;
+    --last-name: #DC143C;
+    
+    --border-light-grey: #E5E7EB;
+    --standard-black-border: thin solid black;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 32px;
+    --space-xlg: 64px;
+
+    --font-size-standard: 1rem;
+    --font-size-smaller: 0.75rem;
+
+    --box-shadow-focus: 0 0 0 3px rgba(0, 0, 255, 0.2);
+    --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --standard-box-padding: 8px 1rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.experience-companyName {
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.experience-positionTitle {
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.experience-ul {
+    padding-left: var(--space-md);
+    line-height: 1.5;
+}
