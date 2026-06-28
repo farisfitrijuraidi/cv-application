@@ -96,3 +96,8 @@ body {
 .edit-CV {
     margin-top: var(--space-md);
 }
+
+.experience-h2-preview,
+.education-h2-preview {
+    margin-top: var(--space-md);
+}

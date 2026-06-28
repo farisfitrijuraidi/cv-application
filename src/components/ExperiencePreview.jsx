@@ -16,7 +16,6 @@ export const ExperiencePreview = ({item}) => {
     return (
         <>
             <div className='exp-preview-container'>
-                <h2 className="experience-h2">PROFESSIONAL EXPERIENCE</h2>
                 <div className="horizontal-line"></div>
                 <p className="experience-companyName">{item.companyName.toUpperCase() + " " + "[" + formatCVDate(item.dateFrom) + " - " + formatCVDate(item.dateTo) +  "]"}</p>
                 <p className="experience-positionTitle">{item.positionTitle}</p>

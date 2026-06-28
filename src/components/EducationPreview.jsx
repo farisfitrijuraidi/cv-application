@@ -16,10 +16,9 @@ export const EducationPreview = ({item}) => {
     return (
         <>
             <div className='edu-preview-container'>
-                <h2 className="education-h2">EDUCATION</h2>
                 <div className="horizontal-line"></div>
                 <p className="education-schoolName">{item.schoolName.toUpperCase() + " " + "[" + formatCVDate(item.dateFrom) + " - " + formatCVDate(item.dateTo) +  "]"}</p>
-                <p className="education-titleOfStudy">{item.positionTitle}</p>
+                <p className="education-titleOfStudy">{item.titleOfStudy}</p>
             </div>
         </>
     )

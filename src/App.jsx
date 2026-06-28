@@ -71,13 +71,13 @@ export const App = () => {
     })
   }
 
-  const handlePreview = () => {
-    // const emptyValues = Object.values(user).some(value => value === '');
-    const unSavedButton = Object.values(hasSaved).some(value => value === true);
-    if (unSavedButton === true) {
-      setIsPreview(true);
-    }
-  }
+  // const handlePreview = () => {
+  //   // const emptyValues = Object.values(user).some(value => value === '');
+  //   const unSavedButton = Object.values(hasSaved).some(value => value === true);
+  //   if (unSavedButton === true) {
+  //     setIsPreview(true);
+  //   }
+  // }
 
   return (
     <>
@@ -92,25 +92,27 @@ export const App = () => {
               <EducationItem key={index} item={item} onSubmit={updateEducation}/>    
           )}
           <Educational onSave={handleHasSaved} onAddEducation={addEducation} educationHasSaved={hasSaved.education}/>
-          <button className='preview-CV' onClick={handlePreview}>Preview CV</button>
+          <button className='preview-CV' onClick={() => setIsPreview(true)}>Preview CV</button>
         </div>
       ) : (
         <div className='preview-container'>
             <div className="top-info">
-                <p>{hasSaved.header === false ? '' : user.phoneNumber}</p>
-                <p>{hasSaved.header === false ? '' : user.email}</p>
-                <p>{hasSaved.header === false ? '' : user.location}</p>
+                <p>{user.phoneNumber}</p>
+                <p>{user.email}</p>
+                <p>{user.location}</p>
             </div>
             <div className="horizontal-line"></div>
             <div className="header-name">
-                <h1 className="header-firstName">{hasSaved.header === false ? '' : user.firstName.toUpperCase()}</h1>
-                <h2 className="header-lastName">{hasSaved.header === false ? '' : user.lastName.toUpperCase()}</h2>
+                <h1 className="header-firstName">{user.firstName.toUpperCase()}</h1>
+                <h2 className="header-lastName">{user.lastName.toUpperCase()}</h2>
             </div>
-            {experienceList.map((item, index) => 
-              <ExperiencePreview key={index} item={item} onSubmit={updateExperience}/>    
+            <h2 className="experience-h2-preview">PROFESSIONAL EXPERIENCE</h2>
+            {experienceList.map((item) => 
+              <ExperiencePreview key={item.id} item={item}/>    
             )}
-            {educationList.map((item, index) => 
-              <EducationPreview key={index} item={item} onSubmit={updateEducation}/>    
+            <h2 className="education-h2-preview">EDUCATION</h2>
+            {educationList.map((item) => 
+              <EducationPreview key={item.id} item={item}/>    
             )}
             <button className='edit-CV' onClick={() => setIsPreview(false)}>Edit CV</button>
         </div>
