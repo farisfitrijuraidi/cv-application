@@ -1,16 +1,6 @@
-import React, { useState } from "react";
 import '../styles/ExperienceItem.css';
 
 export const ExperiencePreview = ({item}) => {
-    const [data, setData] = useState({
-        id: item.id,
-        companyName: item.companyName,
-        positionTitle: item.positionTitle,
-        jobResponsibility: item.jobResponsibility,
-        dateFrom: item.dateFrom,
-        dateTo: item.dateTo
-    });
-    
     const formatCVDate = (dateString) => {
         if (!dateString) return '';
         
@@ -25,12 +15,13 @@ export const ExperiencePreview = ({item}) => {
 
     return (
         <>
-            <div>
+            <div className='exp-preview-container'>
+                <h2 className="experience-h2">PROFESSIONAL EXPERIENCE</h2>
                 <div className="horizontal-line"></div>
-                <p className="experience-companyName">{data.companyName.toUpperCase() + " " + "[" + formatCVDate(data.dateFrom) + " - " + formatCVDate(data.dateTo) +  "]"}</p>
-                <p className="experience-positionTitle">{data.positionTitle}</p>
+                <p className="experience-companyName">{item.companyName.toUpperCase() + " " + "[" + formatCVDate(item.dateFrom) + " - " + formatCVDate(item.dateTo) +  "]"}</p>
+                <p className="experience-positionTitle">{item.positionTitle}</p>
                 <ul className="experience-ul">
-                    {data.jobResponsibility.map((obj, index) => <li key={index}>{obj}</li>)}
+                    {item.jobResponsibility.map((obj, index) => <li key={index}>{obj}</li>)}
                 </ul>
             </div>
         </>

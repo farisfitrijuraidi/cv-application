@@ -92,3 +92,7 @@ body {
 .edit-CV:hover {
     background-color: #fc5778;
 }
+
+.edit-CV {
+    margin-top: var(--space-md);
+}

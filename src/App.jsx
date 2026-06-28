@@ -1,10 +1,12 @@
 import './styles/App.css'
 import React, { useState } from "react";
 import { Header } from './components/Header.jsx';
-import { Educational } from './components/Educational.jsx';
 import { Experience } from './components/Experience.jsx';
 import { ExperienceItem } from './components/ExperienceItem.jsx';
 import { ExperiencePreview } from './components/ExperiencePreview.jsx';
+import { Educational } from './components/Educational.jsx';
+import { EducationItem } from './components/EducationItem.jsx';
+import { EducationPreview } from './components/EducationPreview.jsx';
 
 export const App = () => {
   const [user, setUser] = useState({
@@ -15,6 +17,7 @@ export const App = () => {
     location: '',
   })
   const [experienceList, setExperienceList] = useState([]);
+  const [educationList, setEducationList] = useState([]);
   const [isPreview, setIsPreview] = useState(false);
   const [hasSaved, setHasSaved] = useState({
     header: false,
@@ -35,11 +38,27 @@ export const App = () => {
       )
   }
   
+  const updateEducation = (obj) => {
+      setEducationList(prevEducationList =>
+          prevEducationList.map(item => item.id === obj.id ? obj : item)
+      )
+  }
+
   const addExperience = (obj) => {
     const foundObj = experienceList.some(item => item.id === obj.id);
     if (!foundObj) {
       setExperienceList([
           ...experienceList,
+          obj
+      ]);
+    }
+  }
+
+  const addEducation = (obj) => {
+    const foundObj = educationList.some(item => item.id === obj.id);
+    if (!foundObj) {
+      setEducationList([
+          ...educationList,
           obj
       ]);
     }
@@ -69,7 +88,10 @@ export const App = () => {
               <ExperienceItem key={index} item={item} onSubmit={updateExperience}/>    
           )}
           <Experience onSave={handleHasSaved} onAddExperience={addExperience} experienceHasSaved={hasSaved.experience}/>
-          <Educational />
+          {educationList.map((item, index) => 
+              <EducationItem key={index} item={item} onSubmit={updateEducation}/>    
+          )}
+          <Educational onSave={handleHasSaved} onAddEducation={addEducation} educationHasSaved={hasSaved.education}/>
           <button className='preview-CV' onClick={handlePreview}>Preview CV</button>
         </div>
       ) : (
@@ -86,6 +108,9 @@ export const App = () => {
             </div>
             {experienceList.map((item, index) => 
               <ExperiencePreview key={index} item={item} onSubmit={updateExperience}/>    
+            )}
+            {educationList.map((item, index) => 
+              <EducationPreview key={index} item={item} onSubmit={updateEducation}/>    
             )}
             <button className='edit-CV' onClick={() => setIsPreview(false)}>Edit CV</button>
         </div>

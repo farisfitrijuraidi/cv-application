@@ -41,3 +41,11 @@
     padding-left: var(--space-md);
     line-height: 1.5;
 }
+
+.horizontal-line {
+    margin-top: 0;
+}
+
+.exp-preview-container {
+    margin-top: var(--space-md);
+}
