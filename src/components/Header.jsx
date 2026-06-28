@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import '../styles/Header.css'
 
 export const Header = ({user, onChange, onSave, headerHasSaved}) => {
@@ -14,7 +13,7 @@ export const Header = ({user, onChange, onSave, headerHasSaved}) => {
         <div className="header-container">              
             <div className="header-personal">
                 <h2>PERSONAL INFORMATION</h2>
-                {headerHasSaved === true ? <button onClick={handleEdit}>Edit</button> : null}
+                {headerHasSaved ? <button onClick={handleEdit}>Edit</button> : null}
             </div>
             <form onSubmit={handleSubmit}>
                 <label>

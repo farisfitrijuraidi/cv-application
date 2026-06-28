@@ -48,6 +48,8 @@ body {
   grid-template-rows: min-content min-content min-content min-content;
   justify-content: center;
   gap: var(--space-md);
+  width: 60%;
+  margin: 0 auto;
 }
 
 .preview-container {
@@ -79,4 +81,14 @@ body {
 
 .header-lastName {
     color: var(--last-name);
+}
+
+.preview-CV,
+.edit-CV {
+    background-color: var(--horizontal-line);
+}
+
+.preview-CV:hover,
+.edit-CV:hover {
+    background-color: #fc5778;
 }

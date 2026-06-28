@@ -41,6 +41,12 @@
     gap: var(--space-sm);
 }
 
+.experience-edit {
+    display: flex;
+    min-height: 42px;
+    justify-content: space-between;
+}
+
 .exp-label {
     grid-column: 1 / -1;
     grid-row: 3;
@@ -73,4 +79,19 @@ textarea {
 
 .experience-plusBtn input {
     flex: 1;
+}
+
+.close-button {
+    background-color: #ffffff;
+    color: black;
+    border-color: #ffffff;
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.close-button:hover {
+    background-color: rgb(241, 241, 241);
 }

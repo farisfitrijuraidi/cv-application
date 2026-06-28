@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { ExperienceItem } from './ExperienceItem.jsx';
 import '../styles/Experience.css';
+import { Icon } from '@mdi/react';
+import { mdiClose } from '@mdi/js';
 
-export const Experience = ({updateExperience, onAddExperience}) => {
-    const [isSubmit, setIsSubmit] = useState(false); //stay
+export const Experience = ({onAddExperience, experienceHasSaved, onSave}) => {
     const [data, setData] = useState({
         id: crypto.randomUUID(),
         companyName: '',
@@ -11,8 +11,8 @@ export const Experience = ({updateExperience, onAddExperience}) => {
         jobResponsibility: [],
         dateFrom: '',
         dateTo: ''
-    }); //stay
-    const [currentResp, setCurrentResp] = useState(''); //stay
+    }); 
+    const [currentResp, setCurrentResp] = useState('');
 
     const handleChange = (e) => {
         if (e.target.name !== 'jobResponsibility') {
@@ -23,7 +23,7 @@ export const Experience = ({updateExperience, onAddExperience}) => {
         } else {
             setCurrentResp(e.target.value);
         }
-    } //stay
+    } 
 
     const handleNewResp = () => {
         if (currentResp.trim()) {
@@ -33,14 +33,14 @@ export const Experience = ({updateExperience, onAddExperience}) => {
             })
             setCurrentResp('');
         }
-    } //stay
+    }
 
     const handleEnterKey = (e) => {
         if(e.key === 'Enter') {
             e.preventDefault();
             handleNewResp();
         }
-    } //stay
+    } 
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -51,6 +51,7 @@ export const Experience = ({updateExperience, onAddExperience}) => {
                 jobResponsibility : localVar
             };
             onAddExperience(localObj);
+            onSave('experience', true);
             setData({
                 id: crypto.randomUUID(),
                 companyName: '',
@@ -59,10 +60,10 @@ export const Experience = ({updateExperience, onAddExperience}) => {
                 dateFrom: '',
                 dateTo: ''
             });
-            setIsSubmit(true);
             setCurrentResp('');
         } else {
             onAddExperience(data);
+            onSave('experience', true);
             setData({
                 id: crypto.randomUUID(),
                 companyName: '',
@@ -71,36 +72,37 @@ export const Experience = ({updateExperience, onAddExperience}) => {
                 dateFrom: '',
                 dateTo: ''
             });
-            setIsSubmit(true);
+            setCurrentResp('');
         }
-    } //move
+    }
 
     return (
-        <div className="experience-container">
-            <h2 className="experience-h2">PROFESSIONAL EXPERIENCE</h2>
-            {/* {experienceList.map((item, index) => 
-                <ExperienceItem key={index} item={item} onSubmit={updateExperience}/>    
-            )} */}
-            {!isSubmit ? (
-                    <form onSubmit={handleSubmit}>
-                        <label>Company Name<input name="companyName" type="text"  value={data.companyName} onChange={handleChange} required/></label>
-                        <label>Position Title<input name="positionTitle" type="text" value={data.positionTitle} onChange={handleChange} required/></label>
-                        <label>Start Date<input name="dateFrom" type="month" value={data.dateFrom} max={data.dateTo} onChange={handleChange} required/></label>
-                        <label>End Date<input name="dateTo" type="month" value={data.dateTo} min={data.dateFrom} onChange={handleChange} required/></label>
-                        <label className="exp-label">
-                            Job Responsibility
-                            <div className="experience-resp">
-                                <ul className="experience-ul">{data.jobResponsibility.map((item, index) => <li key={index}>{item}</li>)}</ul>
-                                <div className="experience-plusBtn">
-                                    <input name="jobResponsibility" type="text" value={currentResp} onChange={handleChange} onKeyDown={handleEnterKey} required={data.jobResponsibility.length === 0}/>
-                                    <button onClick={handleNewResp} type="button">+</button>
-                                </div>
+        <>
+            {experienceHasSaved ? (<button onClick={() => onSave('experience', false)}>Add New Experience</button>) : (
+            <div className="experience-container">
+                <div className="experience-edit">
+                    <h2 className="experience-h2">PROFESSIONAL EXPERIENCE</h2>
+                    <span className="close-button" onClick={() => onSave('experience', true)}><Icon path={mdiClose} size={1} /></span>
+                </div>
+                <form onSubmit={handleSubmit}>
+                    <label>Company Name<input name="companyName" type="text"  value={data.companyName} onChange={handleChange}  required/></label>
+                    <label>Position Title<input name="positionTitle" type="text" value={data.positionTitle} onChange={handleChange}  required/></label>
+                    <label>Start Date<input name="dateFrom" type="month" value={data.dateFrom} max={data.dateTo} onChange={handleChange}  required/></label>
+                    <label>End Date<input name="dateTo" type="month" value={data.dateTo} min={data.dateFrom} onChange={handleChange}  required/></label>
+                    <label className="exp-label">
+                        Job Responsibility
+                        <div className="experience-resp">
+                            <ul className="experience-ul">{data.jobResponsibility.map((item, index) => <li key={index}>{item}</li>)}</ul>
+                            <div className="experience-plusBtn">
+                                <input name="jobResponsibility" type="text" value={currentResp} onChange={handleChange} onKeyDown={handleEnterKey}  required={data.jobResponsibility.length === 0}/>
+                                <button onClick={handleNewResp} type="button">+</button>
                             </div>
-                        </label>
-                        <button className="exp-button">Save Experience</button>
-                    </form>
-                ) : (<button onClick={() => setIsSubmit(false)}>Add New Experience</button>)
-            }
-        </div>
+                        </div>
+                    </label>
+                    <button className="exp-button" >Save Experience</button>
+                </form>
+            </div>
+            )}
+        </>
     )
 }
