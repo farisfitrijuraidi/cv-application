@@ -9,7 +9,7 @@ import { EducationItem } from './components/EducationItem.jsx';
 import { EducationPreview } from './components/EducationPreview.jsx';
 
 export const App = () => {
-  /// General state
+  /// --- General state -------------------------------------------------------------------------------------------------------
   const [hasSaved, setHasSaved] = useState({
     header: false,
     experience: false, 
@@ -17,7 +17,7 @@ export const App = () => {
   });
   const [isPreview, setIsPreview] = useState(false);
 
-  /// Header state
+  /// --- Header state ---------------------------------------------------------------------------------------------------------
   const [user, setUser] = useState({
     firstName: '',
     lastName: '',
@@ -26,7 +26,7 @@ export const App = () => {
     location: '',
   });
 
-  /// Experience state
+  /// --- Experience state ------------------------------------------------------------------------------------------------------
   const [data, setData] = useState({
       id: crypto.randomUUID(),
       companyName: '',
@@ -38,10 +38,21 @@ export const App = () => {
   const [currentResp, setCurrentResp] = useState('');
   const [experienceList, setExperienceList] = useState([]);
 
-  /// Education state
+  /// --- ExperienceItem state --------------------------------------------------------------------------------------------------
+  const [expData, setExpData] = useState({
+      id: data.id,
+      companyName: data.companyName,
+      positionTitle: data.positionTitle,
+      jobResponsibility: data.jobResponsibility,
+      dateFrom: data.dateFrom,
+      dateTo: data.dateTo
+  }); 
+  const [currentItemResp, setCurrentItemResp] = useState('');
+
+  /// --- Education state -------------------------------------------------------------------------------------------------------
   const [educationList, setEducationList] = useState([]);
 
-  /// General variables & functions
+  /// --- General variables & functions -----------------------------------------------------------------------------------------
   const handleHasSaved = (nameSection, booleanValue) => {
     setHasSaved({
       ...hasSaved,
@@ -49,7 +60,7 @@ export const App = () => {
     })
   };
 
-  /// Header variables & functions
+  /// --- Header variables & functions ------------------------------------------------------------------------------------------
   const handleChange = (e) => {
     setUser({
       ...user,
@@ -60,13 +71,13 @@ export const App = () => {
   /// --- Experience variables & functions --------------------------------------------------------------------------------------
   let fullJobResp = [...data.jobResponsibility];
   let fullExperienceList = [...experienceList];
-
+  console.log(fullExperienceList);
+  
   if (currentResp.trim() === '') {
     fullJobResp = [...data.jobResponsibility];
   } else {
     fullJobResp = [...data.jobResponsibility, currentResp.trim()];
   }
-  console.log(fullJobResp);
   const localObj = {
       ...data,
       jobResponsibility : fullJobResp
@@ -77,6 +88,10 @@ export const App = () => {
   } else {
     fullExperienceList = [...experienceList, localObj];
   }
+
+  console.log(fullJobResp);
+  console.log(fullExperienceList);
+  console.log(experienceList);
   const handleExperienceChange = (e) => {
     if (e.target.name !== 'jobResponsibility') {
         setData({
@@ -110,12 +125,6 @@ export const App = () => {
     setCurrentResp('');
   };
 
-  const updateExperience = (obj) => {
-      setExperienceList(prevExperienceList =>
-          prevExperienceList.map(item => item.id === obj.id ? obj : item)
-      )
-  };
-
   const addExperience = (obj) => {
     const foundObj = experienceList.some(item => item.id === obj.id);
     if (!foundObj) {
@@ -131,6 +140,30 @@ export const App = () => {
     setData({...obj});
   }
   
+  const handleExperienceItemChange = (e) => {
+    if (e.target.name !== 'jobResponsibility') {
+        setExpData({
+        ...expData,
+        [e.target.name]: e.target.value
+        })
+    } else {
+        setCurrentItemResp(e.target.value);
+    }
+  };
+
+  const handleJobRespItemChange = () => {
+    setExpData({
+        ...expData,
+        jobResponsibility : [...expData.jobResponsibility, currentResp]
+    })
+  };
+
+  const updateExperience = (obj) => {
+      setExperienceList(prevExperienceList =>
+          prevExperienceList.map(item => item.id === obj.id ? obj : item)
+      )
+  };
+
   /// --- Education variables & functions -------------------------------------------------------------------------------------------
   const updateEducation = (obj) => {
       setEducationList(prevEducationList =>
@@ -153,12 +186,14 @@ export const App = () => {
       {!isPreview ? (
         <div className='cv-container'>
           <Header user={user} onChange={handleChange} onSave={handleHasSaved} headerHasSaved={hasSaved.header}/>
-          {experienceList.map((item) => 
-              <ExperienceItem key={item.id} item={item} onSubmit={updateExperience}/>    
+          {fullExperienceList.map((item) => 
+              <ExperienceItem key={item.id} item={item} onSubmit={updateExperience} onLocalObj={handleLocalObj} onExperienceItemChange={handleExperienceItemChange} 
+              onRespItemChange={handleCurrentResp} onJobRespItemChange={handleJobRespItemChange} currentItemResp={currentItemResp} />    
           )}
-          <Experience onSave={handleHasSaved} onAddExperience={addExperience} onRespChange={handleCurrentResp} onExperienceEmpty={handleExperienceEmpty} onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} currentResp={currentResp} onJobRespChange={handleJobRespChange} data={data}/>
+          <Experience onSave={handleHasSaved} onAddExperience={addExperience} onRespChange={handleCurrentResp} onExperienceEmpty={handleExperienceEmpty} 
+          onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} currentResp={currentResp} onJobRespChange={handleJobRespChange} data={data}/>
           {educationList.map((item) => 
-              <EducationItem key={item.id} item={item} onSubmit={updateEducation} onLocalObj={handleLocalObj} onExperienceChange={handleExperienceChange} onRespChange={handleCurrentResp} onJobRespChange={handleJobRespChange} currentResp={currentResp} />    
+              <EducationItem key={item.id} item={item} onSubmit={updateEducation} />    
           )}
           <Educational onSave={handleHasSaved} onAddEducation={addEducation} educationHasSaved={hasSaved.education}/>
           <button className='preview-CV' onClick={() => setIsPreview(true)}>Preview CV</button>
