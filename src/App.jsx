@@ -27,27 +27,17 @@ export const App = () => {
   });
 
   /// --- Experience state ------------------------------------------------------------------------------------------------------
-  const [data, setData] = useState({
-      id: crypto.randomUUID(),
+  const [experienceList, setExperienceList] = useState([{
+      id: 1,
       companyName: '',
       positionTitle: '',
       jobResponsibility: [],
       dateFrom: '',
       dateTo: ''
-  }); 
-  const [currentResp, setCurrentResp] = useState('');
-  const [experienceList, setExperienceList] = useState([]);
+  }]);
 
   /// --- ExperienceItem state --------------------------------------------------------------------------------------------------
-  const [expData, setExpData] = useState({
-      id: data.id,
-      companyName: data.companyName,
-      positionTitle: data.positionTitle,
-      jobResponsibility: data.jobResponsibility,
-      dateFrom: data.dateFrom,
-      dateTo: data.dateTo
-  }); 
-  const [currentItemResp, setCurrentItemResp] = useState('');
+  
 
   /// --- Education state -------------------------------------------------------------------------------------------------------
   const [educationList, setEducationList] = useState([]);
@@ -69,101 +59,61 @@ export const App = () => {
   };
 
   /// --- Experience variables & functions --------------------------------------------------------------------------------------
-  let fullJobResp = [...data.jobResponsibility];
-  let fullExperienceList = [...experienceList];
-  console.log(fullExperienceList);
   
-  if (currentResp.trim() === '') {
-    fullJobResp = [...data.jobResponsibility];
-  } else {
-    fullJobResp = [...data.jobResponsibility, currentResp.trim()];
-  }
-  const localObj = {
-      ...data,
-      jobResponsibility : fullJobResp
-  };
-  const localObjLength = Object.values(localObj).filter(item => item === '').length;
-  if (localObjLength === 4 & localObj.jobResponsibility.length === 0) {
-    fullExperienceList = [...experienceList];
-  } else {
-    fullExperienceList = [...experienceList, localObj];
-  }
-
-  console.log(fullJobResp);
-  console.log(fullExperienceList);
-  console.log(experienceList);
-  const handleExperienceChange = (e) => {
-    if (e.target.name !== 'jobResponsibility') {
-        setData({
-        ...data,
-        [e.target.name]: e.target.value
-        })
-    } else {
-        setCurrentResp(e.target.value);
-    }
+  const specialGuest = experienceList.find(item => item.id === 1);
+  const handleExperienceChange = (id, e) => {
+    const { name, value } = e.target;
+    
+    setExperienceList(prevExperienceList =>
+      prevExperienceList.map(item => {
+        if (item.id === id) {
+          if (name === 'jobResponsibility') {
+            return { ...item, tempResp: value };
+          }
+          return { ...item, [name]: value };
+        }
+        return item;
+      })
+    );
   };
 
-  const handleExperienceEmpty = () => {
-    setData({
-      id: crypto.randomUUID(),
-      companyName: '',
-      positionTitle: '',
-      jobResponsibility: [],
-      dateFrom: '',
-      dateTo: ''
-    });
-  };
-
-  const handleJobRespChange = () => {
-    setData({
-        ...data,
-        jobResponsibility : [...data.jobResponsibility, currentResp]
-    })
-  };
-
-  const handleCurrentResp = () => {
-    setCurrentResp('');
-  };
-
-  const addExperience = (obj) => {
-    const foundObj = experienceList.some(item => item.id === obj.id);
-    if (!foundObj) {
-      setExperienceList([
-          ...experienceList,
-          obj
-      ]);
-    }
+  const handleAddResp = (id) => {
+    setExperienceList(prevExperienceList =>
+      prevExperienceList.map(item => {
+        if (item.id === id && item.tempResp?.trim()) {
+          return {
+            ...item,
+            jobResponsibility: [...item.jobResponsibility, item.tempResp.trim()],
+            tempResp: ''
+          };
+        }
+        return item;
+      })
+    );
   };
 
   /// --- ExperienceItem variables & functions --------------------------------------------------------------------------------------
-  const handleLocalObj = (obj) => {
-    setData({...obj});
-  }
-  
-  const handleExperienceItemChange = (e) => {
-    if (e.target.name !== 'jobResponsibility') {
-        setExpData({
-        ...expData,
-        [e.target.name]: e.target.value
-        })
-    } else {
-        setCurrentItemResp(e.target.value);
-    }
+  const handleIdChange = () => {
+    setExperienceList(prevExperienceList => 
+      [...prevExperienceList.map(item => {
+        if (item.id === 1) {
+          return {
+          ...item,
+          id: crypto.randomUUID()
+          }
+        }
+        return item;
+      }), {
+        id: 1,
+        companyName: '',
+        positionTitle: '',
+        jobResponsibility: [],
+        dateFrom: '',
+        dateTo: ''
+      }]
+    )
   };
-
-  const handleJobRespItemChange = () => {
-    setExpData({
-        ...expData,
-        jobResponsibility : [...expData.jobResponsibility, currentResp]
-    })
-  };
-
-  const updateExperience = (obj) => {
-      setExperienceList(prevExperienceList =>
-          prevExperienceList.map(item => item.id === obj.id ? obj : item)
-      )
-  };
-
+ 
   /// --- Education variables & functions -------------------------------------------------------------------------------------------
   const updateEducation = (obj) => {
       setEducationList(prevEducationList =>
@@ -180,18 +130,16 @@ export const App = () => {
       ]);
     }
   };
-
+  
   return (
     <>
       {!isPreview ? (
         <div className='cv-container'>
           <Header user={user} onChange={handleChange} onSave={handleHasSaved} headerHasSaved={hasSaved.header}/>
-          {fullExperienceList.map((item) => 
-              <ExperienceItem key={item.id} item={item} onSubmit={updateExperience} onLocalObj={handleLocalObj} onExperienceItemChange={handleExperienceItemChange} 
-              onRespItemChange={handleCurrentResp} onJobRespItemChange={handleJobRespItemChange} currentItemResp={currentItemResp} />    
+          {experienceList.filter((item) => item.id !== 1).map((item) => 
+              <ExperienceItem key={item.id} item={item} onExperienceItemChange={handleExperienceChange} onJobRespItemChange={handleAddResp} />    
           )}
-          <Experience onSave={handleHasSaved} onAddExperience={addExperience} onRespChange={handleCurrentResp} onExperienceEmpty={handleExperienceEmpty} 
-          onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} currentResp={currentResp} onJobRespChange={handleJobRespChange} data={data}/>
+          <Experience onSave={handleHasSaved} onIdChange={handleIdChange} onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} onJobRespChange={handleAddResp} data={specialGuest}/>
           {educationList.map((item) => 
               <EducationItem key={item.id} item={item} onSubmit={updateEducation} />    
           )}
@@ -211,9 +159,23 @@ export const App = () => {
                 <h2 className="header-lastName">{user.lastName.toUpperCase()}</h2>
             </div>
             <h2 className="experience-h2-preview">PROFESSIONAL EXPERIENCE</h2>
-            {fullExperienceList.map((item) => 
-              <ExperiencePreview key={item.id} item={item}/>    
-            )}
+            {experienceList.filter(item => {
+              if (item.id === 1) {
+                return (
+                  item.companyName.trim() !== '' ||
+                  item.positionTitle.trim() !== '' ||
+                  item.dateFrom.trim() !== '' ||
+                  item.dateTo.trim() !== '' ||
+                  item.tempResp?.trim()
+                )
+              } return true;
+            }).map((item) => {
+              const displayItem = item.tempResp?.trim()
+                ? { ...item, jobResponsibility: [...item.jobResponsibility, item.tempResp.trim()] }
+                : item;
+                
+              return <ExperiencePreview key={item.id} item={displayItem}/>    
+            })}
             <h2 className="education-h2-preview">EDUCATION</h2>
             {educationList.map((item) => 
               <EducationPreview key={item.id} item={item}/>    
