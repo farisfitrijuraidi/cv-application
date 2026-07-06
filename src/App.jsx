@@ -40,7 +40,13 @@ export const App = () => {
   
 
   /// --- Education state -------------------------------------------------------------------------------------------------------
-  const [educationList, setEducationList] = useState([]);
+  const [educationList, setEducationList] = useState([{
+        id: 1,
+        schoolName: '',
+        titleOfStudy: '',
+        dateFrom: '',
+        dateTo: ''
+    }]);
 
   /// --- General variables & functions -----------------------------------------------------------------------------------------
   const handleHasSaved = (nameSection, booleanValue) => {
@@ -115,22 +121,43 @@ export const App = () => {
   };
  
   /// --- Education variables & functions -------------------------------------------------------------------------------------------
-  const updateEducation = (obj) => {
+  const specialGuestEducation = educationList.find(item => item.id === 1);
+
+  const handleEducationChange = (id, e) => {
       setEducationList(prevEducationList =>
-          prevEducationList.map(item => item.id === obj.id ? obj : item)
+          prevEducationList.map(item => {
+            const {name, value} = e.target;
+
+            if (item.id === id) {
+              return {
+                ...item, 
+                [name] : value
+              }
+            } return item;
+          }
+        )
       )
+    };
+  
+  const handleIdChangeEducation = () => {
+    setEducationList(prevEducationList =>
+      [...prevEducationList.map(item => {
+        if (item.id === 1) {
+          return {
+            ...item,
+            id: crypto.randomUUID()
+          }
+        } return item;
+      }), {
+        id: 1,
+        schoolName: '',
+        titleOfStudy: '',
+        dateFrom: '',
+        dateTo: ''
+      }
+    ])
   };
 
-  const addEducation = (obj) => {
-    const foundObj = educationList.some(item => item.id === obj.id);
-    if (!foundObj) {
-      setEducationList([
-          ...educationList,
-          obj
-      ]);
-    }
-  };
-  
   return (
     <>
       {!isPreview ? (
@@ -140,10 +167,10 @@ export const App = () => {
               <ExperienceItem key={item.id} item={item} onExperienceItemChange={handleExperienceChange} onJobRespItemChange={handleAddResp} />    
           )}
           <Experience onSave={handleHasSaved} onIdChange={handleIdChange} onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} onJobRespChange={handleAddResp} data={specialGuest}/>
-          {educationList.map((item) => 
-              <EducationItem key={item.id} item={item} onSubmit={updateEducation} />    
+          {educationList.filter(item => item.id !== 1).map((item) => 
+              <EducationItem key={item.id} item={item} onEducationChange={handleEducationChange} />    
           )}
-          <Educational onSave={handleHasSaved} onAddEducation={addEducation} educationHasSaved={hasSaved.education}/>
+          <Educational onSave={handleHasSaved} onIdChange={handleIdChangeEducation} onEducationChange={handleEducationChange} educationHasSaved={hasSaved.education} data={specialGuestEducation}/>
           <button className='preview-CV' onClick={() => setIsPreview(true)}>Preview CV</button>
         </div>
       ) : (
@@ -177,7 +204,16 @@ export const App = () => {
               return <ExperiencePreview key={item.id} item={displayItem}/>    
             })}
             <h2 className="education-h2-preview">EDUCATION</h2>
-            {educationList.map((item) => 
+            {educationList.filter(item => {
+              if (item.id === 1) {
+                return (
+                  item.schoolName.trim() !== '' ||
+                  item.titleOfStudy.trim() !== '' ||
+                  item.dateFrom.trim() !== '' ||
+                  item.dateTo.trim() !== ''
+                )
+              } return true;
+            }).map((item) =>
               <EducationPreview key={item.id} item={item}/>    
             )}
             <button className='edit-CV' onClick={() => setIsPreview(false)}>Edit CV</button>
