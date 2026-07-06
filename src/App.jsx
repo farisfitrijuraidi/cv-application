@@ -166,11 +166,11 @@ export const App = () => {
           {experienceList.filter((item) => item.id !== 1).map((item) => 
               <ExperienceItem key={item.id} item={item} onExperienceItemChange={handleExperienceChange} onJobRespItemChange={handleAddResp} />    
           )}
-          <Experience onSave={handleHasSaved} onIdChange={handleIdChange} onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} onJobRespChange={handleAddResp} data={specialGuest}/>
+          <Experience onSave={handleHasSaved} experienceList={experienceList} onIdChange={handleIdChange} onExperienceChange={handleExperienceChange} experienceHasSaved={hasSaved.experience} onJobRespChange={handleAddResp} data={specialGuest}/>
           {educationList.filter(item => item.id !== 1).map((item) => 
               <EducationItem key={item.id} item={item} onEducationChange={handleEducationChange} />    
           )}
-          <Educational onSave={handleHasSaved} onIdChange={handleIdChangeEducation} onEducationChange={handleEducationChange} educationHasSaved={hasSaved.education} data={specialGuestEducation}/>
+          <Educational onSave={handleHasSaved} educationList={educationList} onIdChange={handleIdChangeEducation} onEducationChange={handleEducationChange} educationHasSaved={hasSaved.education} data={specialGuestEducation}/>
           <button className='preview-CV' onClick={() => setIsPreview(true)}>Preview CV</button>
         </div>
       ) : (

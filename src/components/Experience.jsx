@@ -2,7 +2,7 @@ import '../styles/Experience.css';
 import { Icon } from '@mdi/react';
 import { mdiClose } from '@mdi/js';
 
-export const Experience = ({experienceHasSaved, onIdChange, onSave, onExperienceChange, data, onJobRespChange}) => {
+export const Experience = ({experienceHasSaved, experienceList, onIdChange, onSave, onExperienceChange, data, onJobRespChange}) => {
     const handleEnterKey = (e) => {
         if(e.key === 'Enter') {
             e.preventDefault();
@@ -23,7 +23,7 @@ export const Experience = ({experienceHasSaved, onIdChange, onSave, onExperience
             <div className="experience-container">
                 <div className="experience-edit">
                     <h2 className="experience-h2">PROFESSIONAL EXPERIENCE</h2>
-                    <span className="close-button" onClick={() => onSave('experience', true)}><Icon path={mdiClose} size={1} /></span>
+                    {experienceList.length > 1 ? (<span className="close-button" onClick={() => onSave('experience', true)}><Icon path={mdiClose} size={1} /></span>) : null}
                 </div>
                 <form onSubmit={handleSubmit}>
                     <label>Company Name<input name="companyName" type="text"  value={data.companyName} onChange={(e) => onExperienceChange(data.id, e)} required/></label>

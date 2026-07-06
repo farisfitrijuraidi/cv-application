@@ -2,7 +2,7 @@ import '../styles/Educational.css';
 import { Icon } from '@mdi/react';
 import { mdiClose } from '@mdi/js';
 
-export const Educational = ({onIdChange, onEducationChange, educationHasSaved, onSave, data}) => {
+export const Educational = ({onIdChange, educationList, onEducationChange, educationHasSaved, onSave, data}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
         onSave('education', true);
@@ -15,7 +15,7 @@ export const Educational = ({onIdChange, onEducationChange, educationHasSaved, o
             <div className="education-container">
                 <div className="education-edit">
                     <h2 className="education-h2">EDUCATION</h2>
-                    <span className="close-button" onClick={() => onSave('education', true)}><Icon path={mdiClose} size={1} /></span>
+                    {educationList.length > 1 ? (<span className="close-button" onClick={() => onSave('education', true)}><Icon path={mdiClose} size={1} /></span>) : null}
                 </div>
                 <form onSubmit={handleSubmit}>
                     <label>School Name<input name="schoolName" type="text"  value={data.schoolName} onChange={(e) => onEducationChange(data.id, e)} disabled={educationHasSaved} required/></label>
