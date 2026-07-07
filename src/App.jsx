@@ -36,9 +36,6 @@ export const App = () => {
       dateTo: ''
   }]);
 
-  /// --- ExperienceItem state --------------------------------------------------------------------------------------------------
-  
-
   /// --- Education state -------------------------------------------------------------------------------------------------------
   const [educationList, setEducationList] = useState([{
         id: 1,
@@ -186,6 +183,7 @@ export const App = () => {
                 <h2 className="header-lastName">{user.lastName.toUpperCase()}</h2>
             </div>
             <h2 className="experience-h2-preview">PROFESSIONAL EXPERIENCE</h2>
+            <div className="horizontal-line"></div>
             {experienceList.filter(item => {
               if (item.id === 1) {
                 return (
@@ -204,6 +202,7 @@ export const App = () => {
               return <ExperiencePreview key={item.id} item={displayItem}/>    
             })}
             <h2 className="education-h2-preview">EDUCATION</h2>
+            <div className="horizontal-line"></div>
             {educationList.filter(item => {
               if (item.id === 1) {
                 return (

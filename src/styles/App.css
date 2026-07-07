@@ -45,10 +45,11 @@ body {
 
 .cv-container {
   display: grid;
+  grid-template-columns: 1fr; /* This forces the column to stretch the full width */
   grid-template-rows: min-content min-content min-content min-content;
-  justify-content: center;
+  /* justify-content: center; <- Remove or delete this line */
   gap: var(--space-md);
-  width: 60%;
+  width: 50%;
   margin: 0 auto;
 }
 
@@ -58,7 +59,7 @@ body {
   border-radius: 8px;
   box-shadow: var(--box-shadow);
   margin: 0 auto;
-  padding: var(--space-md) var(--space-sm);
+  padding: var(--space-md);
 }
 
 .header-name {
