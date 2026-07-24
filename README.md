@@ -1,6 +1,6 @@
 # CV Application
 
-[Live Demo](https://farisfitrijuraidi.github.io/cv-application/)
+[Live Demo](https://cv-application-virid-eight.vercel.app)
 
 This is a dynamic, state-driven CV builder application. I built this project to master React state architecture, dynamic tracking arrays, and component lifecycles as part of The Odin Project's React curriculum.
 
